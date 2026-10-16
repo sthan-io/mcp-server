@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.11] - 2026-10-16
+
+- `sthan_reverse_geocode` takes an optional `limit` (1 to 10). Above 1, the answer also lists other addresses near the point in `nearby`, one per building, nearest first, each with its own location. `reverseGeocode(lat, lon, limit)` in `@sthan/core`, `sthan geocode --reverse lat,lon --limit n` in the CLI.
+- Geocoding answers now carry `timezone` (IANA id, current UTC offset, daylight saving, local time), county with its 5-digit code, and ZIP+4 where known. Tool descriptions, README and the CLI summary show them. No breaking changes.
+
 ## [0.1.9] - 2026-10-02
 
 (0.1.8 was staged on npm but never released; 0.1.9 is the same content.)

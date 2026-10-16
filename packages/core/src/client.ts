@@ -138,9 +138,11 @@ export class SthanClient {
     );
   }
 
-  async reverseGeocode(latitude: number, longitude: number) {
+  /** limit 1 to 10: above 1, up to limit - 1 other addresses near the point come back in `nearby`. */
+  async reverseGeocode(latitude: number, longitude: number, limit?: number) {
+    const query = limit && limit > 1 ? `?limit=${limit}` : "";
     return this.request<Record<string, unknown>>(
-      `/Geocoding/USA/Reverse/${latitude}/${longitude}`
+      `/Geocoding/USA/Reverse/${latitude}/${longitude}${query}`
     );
   }
 

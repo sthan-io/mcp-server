@@ -213,7 +213,7 @@ server.registerTool(
   {
     title: "Geocode US Address",
     description:
-      "Convert a US address to latitude/longitude coordinates. Returns the coordinates, a formatted address, an accuracy type (rooftop, interpolated, centroid, or approximate), and a confidence score. " +
+      "Convert a US address to latitude/longitude coordinates. Returns the coordinates, a formatted address with county, ZIP+4 and time zone (IANA id, current UTC offset, daylight saving, local time), an accuracy type (rooftop, parcel, address_point, interpolated, centroid, or approximate), and a confidence score. " +
       "Use when you need map coordinates for an address. " +
       "To go the other way (coordinates to address) use sthan_reverse_geocode; to check deliverability rather than location use sthan_verify_address. " +
       "Read-only with no side effects. Requires a sthan.io API key in STHAN_API_KEY; each call counts toward your plan's rate limit (a free tier is available). On failure it returns an error message, for example an address that could not be located.",
@@ -245,19 +245,26 @@ server.registerTool(
   {
     title: "Reverse Geocode Coordinates",
     description:
-      "Convert latitude/longitude coordinates to the nearest US street address. Returns the address, the distance in meters from the input point, an accuracy type, and a confidence score. " +
+      "Convert latitude/longitude coordinates to the nearest US street address. Returns the address with county, ZIP+4 and time zone, the distance in meters from the input point, an accuracy type, and a confidence score. Set limit (2 to 10) to also get other addresses near the point in nearby, one per building, nearest first. " +
       "Use when you have coordinates and need the closest address. US coverage only. " +
       "To go the other way (address to coordinates) use sthan_geocode. " +
       "Read-only with no side effects. Requires a sthan.io API key in STHAN_API_KEY; each call counts toward your plan's rate limit (a free tier is available). On failure it returns an error message.",
     inputSchema: {
       latitude: z.number().min(-90).max(90).describe("Latitude coordinate"),
       longitude: z.number().min(-180).max(180).describe("Longitude coordinate"),
+      limit: z
+        .number()
+        .int()
+        .min(1)
+        .max(10)
+        .optional()
+        .describe("Addresses to return, 1 to 10 (default 1). Above 1, other nearby addresses come back in nearby"),
     },
     annotations: READ_ONLY_HINTS,
   },
-  async ({ latitude, longitude }) => {
+  async ({ latitude, longitude, limit }) => {
     try {
-      const response = await getClient().reverseGeocode(latitude, longitude);
+      const response = await getClient().reverseGeocode(latitude, longitude, limit);
       return {
         content: [{ type: "text", text: JSON.stringify(response.Result, null, 2) }],
       };

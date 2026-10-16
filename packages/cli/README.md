@@ -40,7 +40,7 @@ sthan verify "123 Main St, New York, NY 10001"
 | `sthan whoami` | Show the API key in use (masked) and its source |
 | `sthan verify <address>` | Verify a US address — single, or batch with `--input` |
 | `sthan parse <address>` | Parse a freeform address into structured components |
-| `sthan geocode <address>` | Address → coordinates (use `-r lat,lon` for reverse) |
+| `sthan geocode <address>` | Address → coordinates (use `-r lat,lon` for reverse, add `-l 5` to list nearby addresses) |
 | `sthan ip <ip>` | Geolocate an IPv4 or IPv6 address |
 
 Every data command prints a human-readable summary by default; add `--json` for the raw response.

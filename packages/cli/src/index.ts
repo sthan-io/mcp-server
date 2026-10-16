@@ -77,6 +77,7 @@ interface CommonBatchOptions extends BatchOptions {
 
 interface GeocodeOptions extends CommonBatchOptions {
   reverse?: string;
+  limit?: string;
 }
 
 const VERIFY_OP: BatchOp = {
@@ -246,6 +247,7 @@ program
   .description("Geocode a US address to coordinates (single/batch), or reverse with --reverse")
   .argument("[address]", "Address to geocode (omit when using --reverse)")
   .option("-r, --reverse <lat,lon>", "Reverse geocode, e.g. 38.8977,-77.0365")
+  .option("-l, --limit <n>", "With --reverse: addresses to return, 1 to 10 (others nearby are listed)")
   .option("--json", "Output the raw JSON response instead of a summary")
   .option("-i, --input <file>", "Batch: forward-geocode addresses from a .csv/.tsv/.xlsx/.txt file")
   .option("-o, --output <file>", "Batch: write results to a .csv or .xlsx file")
@@ -271,7 +273,12 @@ program
           console.error("Invalid --reverse coordinates. Use lat,lon e.g. 38.8977,-77.0365");
           process.exit(4);
         }
-        r = (await client.reverseGeocode(lat, lon)).Result as Record<string, unknown>;
+        const limit = opts.limit === undefined ? undefined : Number(opts.limit);
+        if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > 10)) {
+          console.error("Invalid --limit. Use a whole number from 1 to 10.");
+          process.exit(4);
+        }
+        r = (await client.reverseGeocode(lat, lon, limit)).Result as Record<string, unknown>;
       } else if (address) {
         r = (await client.geocodeAddress(address)).Result as Record<string, unknown>;
       } else {
@@ -332,11 +339,22 @@ function printGeocodeSummary(r: Record<string, unknown>): void {
     if (coords) console.log(`  ${coords}`);
   }
   const acc = obj(r, "accuracy");
+  const comp = obj(r, "components");
+  const tz = obj(r, "timezone");
   printFields([
     ["Accuracy", acc ? str(acc, "type") : ""],
     ["Confidence", str(r, "confidence")],
     ["Distance (m)", str(r, "distance")],
+    ["County", comp ? [str(comp, "county"), str(comp, "countyFips") ? `(${str(comp, "countyFips")})` : ""].filter(Boolean).join(" ") : ""],
+    ["Timezone", tz ? str(tz, "id") + (str(tz, "currentLocalTime") ? ` (local time ${str(tz, "currentLocalTime")})` : "") : ""],
   ]);
+  const nearby = r["nearby"];
+  if (Array.isArray(nearby) && nearby.length > 0) {
+    console.log("  Nearby:");
+    for (const n of nearby as Record<string, unknown>[]) {
+      console.log(`    ${str(n, "formattedAddress")} (${str(n, "distance")} m)`);
+    }
+  }
 }
 
 function printIpSummary(r: Record<string, unknown>): void {

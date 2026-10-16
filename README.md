@@ -26,8 +26,8 @@
 | `sthan_autocomplete_address` | Suggest complete US addresses from partial input. Sub-100ms. |
 | `sthan_autocomplete_city` | Suggest US cities from partial input, with state code. |
 | `sthan_autocomplete_zipcode` | Suggest US ZIP codes from partial input. |
-| `sthan_geocode` | US address → latitude/longitude with accuracy + confidence. |
-| `sthan_reverse_geocode` | Latitude/longitude → nearest US street address with distance in meters. |
+| `sthan_geocode` | US address → latitude/longitude with accuracy + confidence, county, ZIP+4 and time zone. |
+| `sthan_reverse_geocode` | Latitude/longitude → nearest US street address with distance in meters, county, ZIP+4 and time zone; `limit` (up to 10) also lists nearby addresses. |
 | `sthan_ip_geolocation` | IPv4 or IPv6 → location (country to postal code, local time, flag, currency), the network behind it (ASN, ISP, proxy/hosting flags) and a confidence score. |
 
 ## Quick start

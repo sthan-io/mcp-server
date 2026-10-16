@@ -23,7 +23,7 @@ console.log(result.Result);
 | `autocompleteCity(text, displayType?)` | City suggestions |
 | `autocompleteZipCode(text, displayType?)` | ZIP code suggestions |
 | `geocodeAddress(address)` | Forward geocode (address to coordinates) |
-| `reverseGeocode(lat, lon)` | Reverse geocode (coordinates to address) |
+| `reverseGeocode(lat, lon, limit?)` | Reverse geocode (coordinates to address); limit 2 to 10 adds `nearby` addresses |
 | `ipGeolocation(ip)` | IP address location lookup |
 
 ## License
