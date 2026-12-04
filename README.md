@@ -11,7 +11,7 @@
 
 ## Why use it
 
-- **Real US postal data** — addresses are verified against authoritative postal records, not heuristics. Returns delivery point validation (DPV), ZIP+4, residential/commercial flag.
+- **Checked against real addresses** — each address is matched to records of real US addresses, not guessed. Returns the standardized address, ZIP+4, county, a deliverability status and the DPV code that says whether mail can be delivered, including to the apartment or suite.
 - **Sub-100ms autocomplete** — typeahead-grade response times for address, city, and ZIP suggestions.
 - **Strong geocoding** — forward geocoding returns accuracy classification (rooftop / interpolated / centroid / approximate) plus a confidence score, so your AI knows when to trust the result.
 - **IPv4 + IPv6 geolocation** — country, region, city, coordinates, postal code, timezone with current local time, flag, currency, calling code, network (ASN, ISP, organisation), mobile/proxy/hosting flags, reverse DNS and a confidence score.
@@ -21,7 +21,7 @@
 
 | Tool | What it does |
 |---|---|
-| `sthan_verify_address` | Verify a US address is real and deliverable. Returns standardized format, ZIP+4, DPV, residential/commercial. |
+| `sthan_verify_address` | Verify a US address is real and deliverable. Returns the standardized address, ZIP+4, county, a deliverability status and the DPV code. |
 | `sthan_parse_address` | Parse freeform US address text into structured components (street number, name, type, direction, unit, city, state, zip). |
 | `sthan_autocomplete_address` | Suggest complete US addresses from partial input. Sub-100ms. |
 | `sthan_autocomplete_city` | Suggest US cities from partial input, with state code. |
