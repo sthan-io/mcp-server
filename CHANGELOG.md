@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.12] - 2026-12-04
+
+- `sthan_verify_address` describes every dpvConfirmation code correctly: D = building found but the apartment or unit number is missing; S = building found but the apartment or unit given was not confirmed. The old text gave S both meanings and left out D.
+- CLI `sthan verify` summary: S and D were swapped. A D result now prints "unit number missing" and an S result "unit not confirmed".
+
 ## [0.1.11] - 2026-10-16
 
 - `sthan_reverse_geocode` takes an optional `limit` (1 to 10). Above 1, the answer also lists other addresses near the point in `nearby`, one per building, nearest first, each with its own location. `reverseGeocode(lat, lon, limit)` in `@sthan/core`, `sthan geocode --reverse lat,lon --limit n` in the CLI.

@@ -45,7 +45,7 @@ server.registerTool(
   {
     title: "Verify US Address",
     description:
-      "Verify whether a US street address is real and deliverable. Returns the standardized address, ZIP+4, county, a deliverability status, and the dpvConfirmation code (Y = deliverable; N = not found or undeliverable; S = address found but the apartment/unit is missing or unconfirmed; blank = unknown). " +
+      "Verify whether a US street address is real and deliverable. Returns the standardized address, ZIP+4, county, a deliverability status, and the dpvConfirmation code (Y = deliverable, including the apartment or unit; D = building found but the apartment or unit number is missing; S = building found but the apartment or unit given was not confirmed; N = not a deliverable address; blank = no delivery answer on record). " +
       "Use to confirm a US mailing address, clean address data, or check an address before shipping. " +
       "Do not use for non-US addresses, to get map coordinates (use sthan_geocode), or to only split an address into fields without checking it (use sthan_parse_address). " +
       "Read-only with no side effects. Requires a sthan.io API key in STHAN_API_KEY; each call counts toward your plan's rate limit (a free tier is available). On failure it returns an error message, for example an invalid API key, an exceeded rate limit, or an address that could not be found.",

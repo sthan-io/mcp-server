@@ -187,9 +187,9 @@ function printVerifySummary(r: Record<string, unknown>): void {
       ? "✓ deliverable"
       : dpv === "N"
         ? "✗ not deliverable / not found"
-        : dpv === "S"
+        : dpv === "D"
           ? "⚠ deliverable, but unit number missing"
-          : dpv === "D"
+          : dpv === "S"
             ? "⚠ deliverable, but unit not confirmed"
             : "? deliverability unknown (not confirmed)";
 
